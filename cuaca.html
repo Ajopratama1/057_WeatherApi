@@ -60,4 +60,30 @@
                 if (kota) {
                     const urlapi = `http://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${kota}&aqi=no`;
 
-                  
+                    $.ajax({
+                        url: urlapi,
+                        method: 'GET',
+                        success: function(data) {
+                            // Memperbarui elemen HTML dengan data dari API
+                            document.getElementById('namaLokasi').innerText = data.location.name;
+                            document.getElementById('negara').innerText = data.location.country;
+                            document.getElementById('provinsi').innerText = data.location.region;
+                            document.getElementById('kecamatan').innerText = ''; // API tidak menyediakan data kecamatan secara langsung
+                            document.getElementById('suhu').innerText = `${data.current.temp_c}°C`;
+                            document.getElementById('kelembaban').innerText = `${data.current.humidity}%`;
+                            document.getElementById('latitude').innerText = data.location.lat;
+                            document.getElementById('longitude').innerText = data.location.lon;
+                        },
+                        fail: function(error) {
+                            console.log("Gagal mengambil data:", error);
+                            alert("Gagal mengambil data cuaca. Pastikan nama kota benar.");
+                        }
+                    });
+                } else {
+                    alert("Masukkan nama kota terlebih dahulu.");
+                }
+            });
+        </script>
+
+    </body>
+    </html>
