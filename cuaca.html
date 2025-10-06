@@ -52,4 +52,12 @@
             <p><strong>Longitude :</strong> <span id="longitude"></span></p>
         </div>
 
-        
+        <script>
+            const API_KEY = "9ee3720d2fa24bdda5c12227250610";
+
+            document.getElementById('getButton').addEventListener('click', function() {
+                const kota = document.getElementById('lokasiInput').value;
+                if (kota) {
+                    const urlapi = `http://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${kota}&aqi=no`;
+
+                  
